@@ -38,7 +38,7 @@ public class TestRunner {
         check( "password no lower",PasswordValidator.validate("AAABB1234")==false);
 
         // TODO: R5 - ไม่มีตัวเลข -> false
-        check( "password no Digit",PasswordValidator.validate("AAABBBCC")==false);
+        check( "password no Digit",PasswordValidator.validate("AaABBBCC")==false);
 
         // TODO: R6 - มีช่องว่าง -> false
         check( "password space",PasswordValidator.validate("Abc' 'cd12")==false);
