@@ -17,7 +17,7 @@ public class TestRunner {
         System.out.println("== Password Validation ==");
 
         // ตัวอย่าง assertion ปกติ (ตัวแทนกลุ่ม valid)
-        check("'Abcdef12' valid", PasswordValidator.validate("Abcdef12"));
+        check("'Abcdef12' valid", PasswordValidator.validate("Abcdef12")==true);
 
         // ตัวอย่างแพตเทิร์นทดสอบ "ต้อง throw" ด้วย try/catch
         boolean threw = false;
@@ -26,16 +26,26 @@ public class TestRunner {
         check("null -> throws IllegalArgumentException", threw);
 
         // TODO: R2 - boundary ความยาว (เช่น 7, 8, 20, 21)
+        check( "password len = 8",PasswordValidator.validate("Abcdef12")==true);
+        check( "password len < 8",PasswordValidator.validate("Abccd12")==false);
+        check( "password len = 20",PasswordValidator.validate("Abcfkyopwlvppwpede12")==true);
+        check( "password len > 20",PasswordValidator.validate("Abcfkyopwvppwpede1245")==false);
 
         // TODO: R3 - ไม่มีตัวพิมพ์ใหญ่ -> false
+         check( "password no upper",PasswordValidator.validate("aaaaabbb1234")==false);
 
         // TODO: R4 - ไม่มีตัวพิมพ์เล็ก -> false
+        check( "password no lower",PasswordValidator.validate("AAABB1234")==false);
 
         // TODO: R5 - ไม่มีตัวเลข -> false
+        check( "password no Digit",PasswordValidator.validate("AAABBBCC")==false);
 
         // TODO: R6 - มีช่องว่าง -> false
+        check( "password space",PasswordValidator.validate("Abc' 'cd12")==false);
 
         // TODO: boundary อื่นๆ ที่คุณคิดว่าจำเป็น
+        check( "password boundary",PasswordValidator.validate("AAcB_C12")==true);
+        check( "password boundary",PasswordValidator.validate("AaB_/C12")==true);
 
         System.out.println("==================================");
         System.out.printf("PASS %d / FAIL %d%n", pass, fail);
